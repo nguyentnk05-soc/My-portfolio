@@ -96,6 +96,10 @@ export async function generateMetadata() {
       path: home.path,
       image: home.image,
     }),
+    title: {
+      default: "N",
+      template: "N",
+    },
     // Optional: verify the site in Google Search Console (see .env.example)
     ...(process.env.GOOGLE_SITE_VERIFICATION
       ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }
@@ -126,7 +130,9 @@ export default async function RootLayout({
       dir={/^(ar|he|fa|ur)\b/i.test(person.locale ?? "") ? "rtl" : "ltr"}
       data-aesthetic={aesthetic}
       fillWidth
-      className={classNames(Object.values(fontFamilies).map((font) => font.variable))}
+      className={classNames(
+        Object.values(fontFamilies).map((font) => font.variable),
+      )}
     >
       <head>
         <AestheticStyles />
@@ -157,8 +163,19 @@ export default async function RootLayout({
           {(features.navigationProgress ?? true) && <NavigationProgress />}
           <Flex fillWidth minHeight="16" s={{ hide: true }} />
           {display.aestheticSwitcher && <AestheticSwitcher />}
-          <Header searchEntries={(features.search ?? true) ? buildSearchIndex() : undefined} />
-          <Flex as="main" zIndex={0} fillWidth padding="l" horizontal="center" flex={1}>
+          <Header
+            searchEntries={
+              (features.search ?? true) ? buildSearchIndex() : undefined
+            }
+          />
+          <Flex
+            as="main"
+            zIndex={0}
+            fillWidth
+            padding="l"
+            horizontal="center"
+            flex={1}
+          >
             <Flex horizontal="center" fillWidth minHeight="0">
               <RouteGuard>{children}</RouteGuard>
             </Flex>
