@@ -202,15 +202,6 @@ const about: About = {
             Wireshark, and security analysis tools.
           </>,
         ],
-        images: [
-          // optional: leave the array empty if you don't want to display images
-          {
-            src: "/images/projects/project-01/cover-01.jpg",
-            alt: "Once UI Project",
-            width: 16,
-            height: 9,
-          },
-        ],
       },
     ],
   },
@@ -311,6 +302,30 @@ const about: About = {
           {
             src: "/images/projects/project-01/cover-04.jpg",
             alt: "Project image",
+            width: 16,
+            height: 9,
+          },
+        ],
+      },
+      {
+        title: "Web & Edge Hardening",
+        description: (
+          <>
+            Configured Cloudflare WAF, Full (strict) TLS, HTTP Security Headers,
+            and strict Content-Security-Policy (CSP) for Next.js production
+            deployments.
+          </>
+        ),
+        tags: [
+          { name: "Cloudflare" },
+          { name: "CSP & Headers" },
+          { name: "Next.js" },
+          { name: "TLS 1.3" },
+        ],
+        images: [
+          {
+            src: "/images/projects/project-01/cover-05.jpg",
+            alt: "Defense-in-Depth Hardening Dashboard",
             width: 16,
             height: 9,
           },

@@ -12,9 +12,13 @@ interface ProjectsProps {
   stories?: boolean;
 }
 
-function getStory({ images, story }: ReturnType<typeof getPosts>[number]["metadata"]) {
+function getStory({
+  images,
+  story,
+}: ReturnType<typeof getPosts>[number]["metadata"]) {
   const cover = getProjectCover(images);
-  if (!(features.projectStory ?? true) || !cover || story.length !== 3) return undefined;
+  if (!(features.projectStory ?? true) || !cover || story.length !== 3)
+    return undefined;
   return { cover, panels: story };
 }
 
@@ -27,7 +31,14 @@ export function Projects({ range, exclude, stories = false }: ProjectsProps) {
   }
 
   const sortedProjects = allProjects.sort((a, b) => {
-    return new Date(b.metadata.publishedAt).getTime() - new Date(a.metadata.publishedAt).getTime();
+    // Đẩy bài hardening-nextjs-portfolio xuống cuối cùng
+    if (a.slug === "hardening-nextjs-portfolio") return 1;
+    if (b.slug === "hardening-nextjs-portfolio") return -1;
+
+    return (
+      new Date(b.metadata.publishedAt).getTime() -
+      new Date(a.metadata.publishedAt).getTime()
+    );
   });
 
   const numbers = getNumberLabels("work");
