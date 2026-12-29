@@ -15,38 +15,37 @@ import {
 import type { Opacity, SpacingToken } from "@once-ui-system/core";
 import { useState } from "react";
 
-// Aveiro's public subscribe endpoint: accepts signups from any site allowed on the embed form.
-const subscribeURL = "https://www.aveiro.app/api/email/subscribe";
+const subscribeURL = "https://formspree.io/f/meaknpbl";
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 async function subscribe(email: string): Promise<string> {
-  if (!newsletterForm.aveiroEmbedId) {
-    return "Signups aren't connected yet: add your Aveiro embed form ID in once-ui.config.ts.";
-  }
   try {
     const res = await fetch(subscribeURL, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
       body: JSON.stringify({
-        embedPublicId: newsletterForm.aveiroEmbedId,
         email,
         sourcePath: window.location.pathname,
-        referrer: document.referrer || undefined,
       }),
     });
+
     if (res.ok) return "";
-    if (res.status === 400) return "Please enter a valid email address.";
-    if (res.status === 404)
-      return "This newsletter form wasn't found in Aveiro: check the embed form ID.";
-    if (res.status === 403) return "This site isn't allowed on the Aveiro embed form yet.";
+    if (res.status === 400 || res.status === 422) {
+      return "Please enter a valid email address.";
+    }
     return "Something went wrong. Please try again.";
   } catch {
     return "Something went wrong. Please try again.";
   }
 }
 
-export const Newsletter: React.FC<React.ComponentProps<typeof Column>> = ({ ...flex }) => {
+export const Newsletter: React.FC<React.ComponentProps<typeof Column>> = ({
+  ...flex
+}) => {
   const [submitted, setSubmitted] = useState<boolean>(false);
 
   const form = useForm({
@@ -54,7 +53,8 @@ export const Newsletter: React.FC<React.ComponentProps<typeof Column>> = ({ ...f
     validate: ({ email }) => {
       const value = email.trim();
       if (!value) return { email: "Please enter your email address." };
-      if (!emailPattern.test(value)) return { email: "Please enter a valid email address." };
+      if (!emailPattern.test(value))
+        return { email: "Please enter a valid email address." };
     },
     onSubmit: async ({ email }) => {
       const failure = await subscribe(email.trim());
@@ -134,7 +134,11 @@ export const Newsletter: React.FC<React.ComponentProps<typeof Column>> = ({ ...f
         </Text>
       </Column>
       {submitted ? (
-        <Text textVariant="body-default-m" onBackground="brand-medium" role="status">
+        <Text
+          textVariant="body-default-m"
+          onBackground="brand-medium"
+          role="status"
+        >
           Thanks for subscribing!
         </Text>
       ) : (
