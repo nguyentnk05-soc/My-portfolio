@@ -1,0 +1,54 @@
+---
+title: "Hardening a Production Next.js Portfolio: Defense-in-Depth on Zero Budget"
+publishedAt: "2026-12-29"
+summary: "Implemented multi-layered web security for nyugne.io.vn using Cloudflare WAF, strict TLS, HTTP Security Headers, CSP, and Formspree protection at zero cost, achieving Grade A on securityheaders.com."
+images:
+  - "/images/projects/project-01/security-headers-grade-a.jpg"
+team:
+  - name: "Trần Ngọc Khôi Nguyên"
+    role: "Author / SOC Intern"
+    avatar: "/images/avatar.jpg"
+    linkedIn: "https://www.linkedin.com/in/nguyentnk05/"
+related:
+  - "hardening-nextjs-portfolio"
+story:
+  - title: "The Problem"
+    text: "Default static portfolio deployments expose origin details, lack strict HTTP response headers, and remain vulnerable to automated bots, clickjacking, and form abuse."
+    image: "/images/projects/project-04/security-headers-grade-a.png"
+  - title: "The Approach"
+    text: "Applied a zero-cost Defense-in-Depth stack combining Cloudflare Edge proxy (Full Strict TLS, Bot Fight Mode), custom CSP & security headers in next.config.mjs, and Formspree spam controls."
+    image: "/images/projects/project-04/security-headers-grade-a.png"
+  - title: "The Result"
+    text: "Achieved Grade A on securityheaders.com with all 6 core headers passing, zero CSP console errors, active Cloudflare TLS encryption, and working Formspree submissions."
+    image: "/images/projects/project-04/security-headers-grade-a.png"
+---
+
+## Overview
+
+Modern web applications—even static portfolios—require layered hardening to defend against automated scanning, clickjacking, MIME-sniffing, and transport downgrade attacks. This project implemented a **zero-budget Defense-in-Depth security architecture** for my live portfolio (**`nyugne.io.vn`**) hosted on **Vercel** with DNS managed via **MatBao** and **Cloudflare Free**.
+
+## Security Architecture
+
+- **Edge & DNS Layer (Cloudflare Free)**: Migrated authoritative nameservers from MatBao to Cloudflare with **Proxied (Orange Cloud)** routing to obscure the origin IP, enforcing **Full (strict)** SSL/TLS, **Always Use HTTPS**, **Minimum TLS 1.2**, **Bot Fight Mode**, and **Browser Integrity Check**.
+- **Application Layer (Next.js `next.config.mjs`)**: Deployed strict HTTP response headers and a tailored **Content-Security-Policy (CSP)** restricting `connect-src` and `form-action` exclusively to `'self'` and `https://formspree.io`.
+- **Third-Party Form Layer (Formspree `meaknpbl`)**: Handled newsletter subscriptions externally via client-side `fetch()` requests with built-in platform spam filtering.
+- **Supply Chain & Access Control**: Enforced 2FA across registrar, DNS, hosting, and source control accounts alongside repository security alerts.
+
+## Hardening Verification Matrix
+
+| Security Control / Header     | Configuration / Policy                                     | Status |
+| :---------------------------- | :--------------------------------------------------------- | :----- |
+| **Cloudflare SSL/TLS**        | `Full (strict)`, `TLS 1.2+`, `Always Use HTTPS`            | Active |
+| **Content-Security-Policy**   | Restricted `connect-src` & `form-action` to `formspree.io` | Pass   |
+| **Strict-Transport-Security** | `max-age=63072000; includeSubDomains; preload`             | Pass   |
+| **X-Frame-Options**           | `DENY` (blocks clickjacking iframes)                       | Pass   |
+| **X-Content-Type-Options**    | `nosniff` (blocks MIME-sniffing)                           | Pass   |
+| **Referrer-Policy**           | `strict-origin-when-cross-origin`                          | Pass   |
+| **Permissions-Policy**        | Disabled `camera`, `microphone`, `geolocation`             | Pass   |
+| **Overall Scanner Grade**     | `securityheaders.com`                                      | **A**  |
+
+## Engineering Lessons
+
+- **SSL Validation Order**: Pausing Cloudflare's Orange Cloud proxy (`DNS only`) during initial nameserver migration resolved `_acme-challenge` validation delays and allowed Universal SSL to activate cleanly before re-enabling proxy protection.
+- **CSP vs. Framework Trade-off (Why Grade A Instead of A+)**: `securityheaders.com` capped the score at **A** due to `'unsafe-inline'` in `script-src`/`style-src`. Removing `'unsafe-inline'` for Next.js App Router and Once UI would require dynamic nonce-based `middleware.ts`, sacrificing static edge performance. Accepting Grade A preserved fast static delivery while enforcing strict framing, MIME, transport, and outbound connection rules.
+- **API Compatibility Check**: Verified that enabling server-side reCAPTCHA in Formspree broke custom client-side `fetch()` submissions without a `g-recaptcha-response` token; resolved by reverting to Formspree's built-in spam filtering and validating end-to-end delivery.
