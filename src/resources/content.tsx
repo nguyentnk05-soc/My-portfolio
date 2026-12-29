@@ -168,21 +168,19 @@ const about: About = {
   },
   calendar: {
     display: true,
-    link: "https://cal.com",
+    link: "https://cal.com/nguyen-tran-ebjhso/15min",
   },
   intro: {
     display: true,
     title: "Introduction",
     description: (
       <>
-        {person.firstName} is an{" "}
-        {person.location.split("/")[1]?.replace("_", " ")}-based{" "}
-        {person.role.toLowerCase()} IT student at Van Hien University and a SOC
-        Intern at QTSC CyberSec. Passionate about cybersecurity, he is
+        Nguyen is a Ho Chi Minh City-based IT student at Van Hien University and
+        a SOC Intern at QTSC CyberSec. Passionate about cybersecurity, he is
         continuously developing his knowledge in network security, security
         monitoring, and threat analysis. He is also exploring both Blue Team and
-        Red Team to gain practical experience and build a strong foundation in
-        Information Security.
+        Red Team methodologies to gain practical experience and build a strong
+        foundation in Information Security.
       </>
     ),
   },
