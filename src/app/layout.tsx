@@ -97,8 +97,8 @@ export async function generateMetadata() {
       image: home.image,
     }),
     title: {
-      default: "N",
-      template: "N",
+      default: "\u200B",
+      template: "\u200B",
     },
     // Optional: verify the site in Google Search Console (see .env.example)
     ...(process.env.GOOGLE_SITE_VERIFICATION

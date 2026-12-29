@@ -7,7 +7,7 @@ import { Projects } from "@/components/work/Projects";
 
 export async function generateMetadata() {
   const metadata = Meta.generate({
-    title: work.title,
+    title: "\u200B",
     description: work.description,
     baseURL: baseURL,
     image: `/api/og/generate?title=${encodeURIComponent(work.title)}`,

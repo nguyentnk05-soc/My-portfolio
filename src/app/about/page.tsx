@@ -22,7 +22,7 @@ import { isRouteEnabled } from "@/utils/routes";
 
 export async function generateMetadata() {
   const metadata = Meta.generate({
-    title: about.title,
+    title: "\u200B",
     description: about.description,
     baseURL: baseURL,
     image: `/api/og/generate?title=${encodeURIComponent(about.title)}`,
@@ -154,7 +154,10 @@ export default function About() {
                 />
               </Row>
             )}
-            <Heading className={styles.textAlign} textVariant="display-strong-xl">
+            <Heading
+              className={styles.textAlign}
+              textVariant="display-strong-xl"
+            >
               {person.name}
             </Heading>
             <Text
@@ -210,7 +213,12 @@ export default function About() {
           </Column>
 
           {about.intro.display && (
-            <Column textVariant="body-default-l" fillWidth gap="m" marginBottom="xl">
+            <Column
+              textVariant="body-default-l"
+              fillWidth
+              gap="m"
+              marginBottom="xl"
+            >
               {about.intro.description}
             </Column>
           )}
@@ -227,19 +235,43 @@ export default function About() {
               </Heading>
               <Column fillWidth gap="l" marginBottom="40">
                 {about.work.experiences.map((experience, index) => (
-                  <Column key={`${experience.company}-${experience.role}-${index}`} fillWidth>
-                    <Row fillWidth horizontal="between" vertical="end" marginBottom="4">
-                      <Text id={experience.company} textVariant="heading-strong-l">
+                  <Column
+                    key={`${experience.company}-${experience.role}-${index}`}
+                    fillWidth
+                  >
+                    <Row
+                      fillWidth
+                      horizontal="between"
+                      vertical="end"
+                      marginBottom="4"
+                    >
+                      <Text
+                        id={experience.company}
+                        textVariant="heading-strong-l"
+                      >
                         {experience.company}
                       </Text>
-                      <Text textVariant="heading-default-xs" onBackground="neutral-weak">
+                      <Text
+                        textVariant="heading-default-xs"
+                        onBackground="neutral-weak"
+                      >
                         {experience.timeframe}
                       </Text>
                     </Row>
-                    <Text textVariant="body-default-s" onBackground="brand-weak" marginBottom="m">
+                    <Text
+                      textVariant="body-default-s"
+                      onBackground="brand-weak"
+                      marginBottom="m"
+                    >
                       {experience.role}
                     </Text>
-                    <Column as="ul" gap="16" className="list-disc" paddingLeft="40px" marginY="1em">
+                    <Column
+                      as="ul"
+                      gap="16"
+                      className="list-disc"
+                      paddingLeft="40px"
+                      marginY="1em"
+                    >
                       {experience.achievements.map(
                         (achievement: React.ReactNode, index: number) => (
                           <Text
@@ -253,7 +285,13 @@ export default function About() {
                       )}
                     </Column>
                     {experience.images && experience.images.length > 0 && (
-                      <Row fillWidth paddingTop="m" paddingLeft="40" gap="12" wrap>
+                      <Row
+                        fillWidth
+                        paddingTop="m"
+                        paddingLeft="40"
+                        gap="12"
+                        wrap
+                      >
                         {experience.images.map((image, index) => (
                           <Row
                             key={index}
@@ -291,11 +329,18 @@ export default function About() {
               </Heading>
               <Column fillWidth gap="l" marginBottom="40">
                 {about.studies.institutions.map((institution, index) => (
-                  <Column key={`${institution.name}-${index}`} fillWidth gap="4">
+                  <Column
+                    key={`${institution.name}-${index}`}
+                    fillWidth
+                    gap="4"
+                  >
                     <Text id={institution.name} textVariant="heading-strong-l">
                       {institution.name}
                     </Text>
-                    <Text textVariant="heading-default-xs" onBackground="neutral-weak">
+                    <Text
+                      textVariant="heading-default-xs"
+                      onBackground="neutral-weak"
+                    >
                       {institution.description}
                     </Text>
                   </Column>
@@ -320,13 +365,20 @@ export default function About() {
                     <Text id={skill.title} textVariant="heading-strong-l">
                       {skill.title}
                     </Text>
-                    <Text textVariant="body-default-m" onBackground="neutral-weak">
+                    <Text
+                      textVariant="body-default-m"
+                      onBackground="neutral-weak"
+                    >
                       {skill.description}
                     </Text>
                     {skill.tags && skill.tags.length > 0 && (
                       <Row wrap gap="8" paddingTop="8">
                         {skill.tags.map((tag, tagIndex) => (
-                          <Tag key={`${skill.title}-${tagIndex}`} size="l" prefixIcon={tag.icon}>
+                          <Tag
+                            key={`${skill.title}-${tagIndex}`}
+                            size="l"
+                            prefixIcon={tag.icon}
+                          >
                             {tag.name}
                           </Tag>
                         ))}

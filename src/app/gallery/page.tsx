@@ -1,6 +1,10 @@
 import GalleryView from "@/components/gallery/GalleryView";
 import { baseURL, gallery, person, seo } from "@/resources";
-import { galleryIsPublic, galleryStructuredData, jsonLd } from "@/utils/gallerySeo";
+import {
+  galleryIsPublic,
+  galleryStructuredData,
+  jsonLd,
+} from "@/utils/gallerySeo";
 import { getImageDimensions } from "@/utils/imageDimensions";
 import { Flex, Meta, Schema } from "@once-ui-system/core";
 import { notFound } from "next/navigation";
@@ -9,7 +13,7 @@ import { canonicalAlternates } from "@/utils/seo";
 
 export async function generateMetadata() {
   const metadata = Meta.generate({
-    title: gallery.title,
+    title: "\u200B",
     description: gallery.description,
     baseURL: baseURL,
     image: `/api/og/generate?title=${encodeURIComponent(gallery.title)}`,
@@ -24,9 +28,13 @@ export default async function Gallery() {
   if (!isRouteEnabled("/gallery")) notFound();
 
   const structuredData =
-    seo.galleryStructuredData && galleryIsPublic() ? await galleryStructuredData() : null;
+    seo.galleryStructuredData && galleryIsPublic()
+      ? await galleryStructuredData()
+      : null;
   // Read from the files at build time, so photos lay out and open at their real proportions
-  const dimensions = await getImageDimensions(gallery.images.map((image) => image.src));
+  const dimensions = await getImageDimensions(
+    gallery.images.map((image) => image.src),
+  );
 
   return (
     <Flex maxWidth="l">

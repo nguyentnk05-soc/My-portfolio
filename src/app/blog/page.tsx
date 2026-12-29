@@ -3,7 +3,11 @@ import { notFound } from "next/navigation";
 import { isRouteEnabled } from "@/utils/routes";
 import { Newsletter } from "@/components";
 import { Posts } from "@/components/blog/Posts";
-import { type TagCount, TagFilter, type TagFilterPost } from "@/components/blog/TagFilter";
+import {
+  type TagCount,
+  TagFilter,
+  type TagFilterPost,
+} from "@/components/blog/TagFilter";
 import { getNumberLabels } from "@/utils/numbering";
 import { getSortedPosts } from "@/utils/utils";
 import { baseURL, blog, features, person, newsletter } from "@/resources";
@@ -11,7 +15,7 @@ import { canonicalAlternates } from "@/utils/seo";
 
 export async function generateMetadata() {
   const metadata = Meta.generate({
-    title: blog.title,
+    title: "\u200B",
     description: blog.description,
     baseURL: baseURL,
     image: `/api/og/generate?title=${encodeURIComponent(blog.title)}`,
@@ -26,7 +30,12 @@ export async function generateMetadata() {
 // sent to the browser, so the filter works without loading post bodies.
 function getTagFilterData() {
   const numbers = getNumberLabels("blog");
-  const posts: TagFilterPost[] = getSortedPosts(["src", "app", "blog", "posts"]).map((post) => ({
+  const posts: TagFilterPost[] = getSortedPosts([
+    "src",
+    "app",
+    "blog",
+    "posts",
+  ]).map((post) => ({
     slug: post.slug,
     number: numbers[post.slug],
     metadata: {
