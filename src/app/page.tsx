@@ -7,7 +7,7 @@ import { HomeSections } from "@/components/sections/HomeSections";
 
 export async function generateMetadata() {
   const metadata = Meta.generate({
-    title: home.title,
+    title: "\u200B",
     description: home.description,
     baseURL: baseURL,
     path: home.path,
@@ -22,7 +22,13 @@ export default function Home() {
   if (!isRouteEnabled("/")) notFound();
 
   return (
-    <Column maxWidth="m" gap="80" paddingY="12" horizontal="center" s={{ gap: "64" }}>
+    <Column
+      maxWidth="m"
+      gap="80"
+      paddingY="12"
+      horizontal="center"
+      s={{ gap: "64" }}
+    >
       <Schema
         as="webPage"
         baseURL={baseURL}
