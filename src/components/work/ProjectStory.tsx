@@ -26,7 +26,12 @@ const SIZES = "(max-width: 960px) 100vw, 960px";
  * part of the story. On phones and with reduced motion, the cover and the cards simply stack.
  * The idea is from uselayouts' Scroll Split Cards (MIT, Urvish Mali), rebuilt on Once UI tokens.
  */
-export function ProjectStory({ image, alt, panels, priority }: ProjectStoryProps) {
+export function ProjectStory({
+  image,
+  alt,
+  panels,
+  priority,
+}: ProjectStoryProps) {
   const track = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -40,7 +45,8 @@ export function ProjectStory({ image, alt, panels, priority }: ProjectStoryProps
       const pinnedAt = Number.parseFloat(getComputedStyle(stage).top) || 0;
       const distance = el.offsetHeight - stage.offsetHeight;
       const travelled = pinnedAt - el.getBoundingClientRect().top;
-      const progress = distance > 0 ? Math.min(Math.max(travelled / distance, 0), 1) : 0;
+      const progress =
+        distance > 0 ? Math.min(Math.max(travelled / distance, 0), 1) : 0;
       el.style.setProperty("--progress", progress.toFixed(4));
     };
     const schedule = () => {
@@ -88,26 +94,45 @@ export function ProjectStory({ image, alt, panels, priority }: ProjectStoryProps
                   />
                 </div>
               </div>
-              <div className={styles.back} data-image={panel.image ? "" : undefined}>
-                {panel.image && (
-                  <div className={styles.art}>
-                    <Media
-                      src={panel.image}
-                      alt=""
-                      stretch
-                      fillHeight
-                      sizes="(max-width: 768px) 100vw, 320px"
-                    />
-                  </div>
-                )}
+              <div className={styles.back} data-image="">
+                <div
+                  className={styles.art}
+                  style={{
+                    backgroundImage: `linear-gradient(to top, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.35) 55%, rgba(0, 0, 0, 0.1) 100%), url("${panel.image || image}")`,
+                    backgroundSize: "100% 100%, 300% 100%",
+                    backgroundPosition: `center, ${
+                      index === 0
+                        ? "0% 50%"
+                        : index === 1
+                          ? "50% 50%"
+                          : "100% 50%"
+                    }`,
+                    backgroundRepeat: "no-repeat",
+                  }}
+                />
                 <div className={styles.copy}>
-                  <Text aria-hidden textVariant="code-default-xs" className={styles.weak}>
+                  <Text
+                    aria-hidden
+                    textVariant="code-default-xs"
+                    className={styles.weak}
+                  >
                     {index + 1}
                   </Text>
-                  <Text as="h3" textVariant="heading-strong-l" wrap="balance" data-exclude-nav>
+                  <Text
+                    as="h3"
+                    textVariant="heading-strong-l"
+                    wrap="balance"
+                    data-exclude-nav
+                  >
                     {panel.title}
                   </Text>
-                  <Text as="p" textVariant="body-default-s" wrap="pretty" className={styles.weak}>
+                  <Text
+                    as="p"
+                    textVariant="body-default-s"
+                    wrap="pretty"
+                    className={styles.weak}
+                    style={{ minHeight: "8em" }}
+                  >
                     {panel.text}
                   </Text>
                 </div>

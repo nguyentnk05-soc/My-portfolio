@@ -1,0 +1,54 @@
+---
+title: "Analyzing DDoS Traffic Anomalies on Apache Tomcat with Zeek"
+publishedAt: "2026-08-25"
+summary: "An isolated VMware lab quantifying DDoS traffic anomalies against a Java Web service (Apache Tomcat 8080) using Zeek 7.2.2 telemetry, comparing a 60s normal baseline against 82,539 attack connections."
+images:
+  - "/images/projects/project-01/ddos-zeek-dashboard.jpg"
+team:
+  - name: "Trần Ngọc Khôi Nguyên"
+    role: "Author / SOC Intern"
+    avatar: "/images/avatar.jpg"
+    linkedIn: "https://www.linkedin.com/in/nguyentnk05/"
+related:
+  - "ddos-traffic-analysis-zeek"
+story:
+  - title: "The Problem"
+    text: "Raw HTTP access logs miss incomplete TCP handshakes and flood patterns during DDoS events, making network-layer visibility essential."
+    image: "/images/projects/project-01/ddos-zeek-dashboard.jpg"
+  - title: "The Approach"
+    text: "Built an isolated lab with pfSense, Windows/Tomcat, Ubuntu/Zeek 7.2.2, and Kali Linux to capture and compare Normal vs. DDoS conn.log telemetry."
+    image: "/images/projects/project-01/ddos-zeek-dashboard.jpg"
+  - title: "The Result"
+    text: "Captured 82,539 connections (peak 17,711 conn/s) vs. 2 normal SF sessions, proving Connection Rate, PPS, and conn_state (RSTO/S0) clearly expose anomalies."
+    image: "/images/projects/project-01/ddos-zeek-dashboard.jpg"
+---
+
+## Overview
+
+Distributed Denial of Service (DDoS) attacks degrade service availability by exhausting bandwidth, TCP state tables, or server threads. This capstone project built a controlled VMware testbed (`192.168.200.0/24`) to observe and quantify network-level anomalies left behind by simulated DDoS traffic targeting the **CafeManagement** Java Web application running on **Apache Tomcat (port 8080)**[cite: 38, 45, 54].
+
+## Lab Architecture
+
+- **pfSense (`192.168.200.1`)**: Lab gateway and firewall managing routing[cite: 54].
+- **Windows Host + Apache Tomcat (`192.168.200.10:8080`)**: Hosted the CafeManagement web app[cite: 54].
+- **Ubuntu 24.04 + Zeek 7.2.2 (`192.168.200.101`)**: Standalone NSM sensor capturing traffic on `ens33`[cite: 54, 55].
+- **Kali Linux (`192.168.200.102`)**: Acted as both legitimate Firefox client (baseline) and attack traffic generator[cite: 54, 56].
+
+## Quantitative Findings
+
+Traffic was filtered strictly between `192.168.200.102` and `192.168.200.10:8080` to exclude background DNS/ICMP noise[cite: 38, 58].
+
+| Metric                    | Normal Baseline (60s) | DDoS Scenario (46.27s)                                       |
+| :------------------------ | :-------------------- | :----------------------------------------------------------- |
+| **Total Connections**     | 2                     | 82,539                                                       |
+| **Avg Connection Rate**   | 0.033 conn/s          | 1,784.01 conn/s                                              |
+| **Peak Connection Rate**  | 1 conn/s              | 17,711 conn/s                                                |
+| **Total Packets**         | 62                    | 154,439                                                      |
+| **Avg Packet Rate**       | 1.03 pkt/s            | 3,338.06 pkt/s                                               |
+| **Total IP Bytes**        | 71,370 bytes          | 6,372,812 bytes                                              |
+| **Dominant `conn_state`** | `SF` (100%)           | `RSTO` (52.33%), `S0` (31.50%), `OTH` (11.63%)[cite: 61, 64] |
+
+## Engineering Lessons
+
+- **Packet Path Validation**: Verified traffic visibility with `tcpdump` after discovering local host-to-Tomcat traffic bypassed the Zeek sensor[cite: 55, 56].
+- **Resilient Log Parsing**: When a truncated header broke `zeek-cut` on the raw DDoS log, mapped column positions against the clean Normal log schema to extract accurate metrics via `awk` without altering source evidence[cite: 59, 60].

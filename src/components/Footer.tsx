@@ -1,6 +1,24 @@
-import { about, blog, footer, gallery, home, person, routes, social, work } from "@/resources";
+import {
+  about,
+  blog,
+  footer,
+  gallery,
+  home,
+  person,
+  routes,
+  social,
+  work,
+} from "@/resources";
 import { cityFromTimeZone } from "@/utils/cityFromTimeZone";
-import { Column, Grid, Icon, IconButton, Row, SmartLink, Text } from "@once-ui-system/core";
+import {
+  Column,
+  Grid,
+  Icon,
+  IconButton,
+  Row,
+  SmartLink,
+  Text,
+} from "@once-ui-system/core";
 import styles from "./Footer.module.scss";
 import TimeDisplay from "./Header";
 
@@ -75,7 +93,11 @@ function FooterColumns() {
               <Column as="ul" gap="8">
                 {column.links.map((link) => (
                   <Row as="li" key={link.href} textVariant="body-default-s">
-                    <SmartLink href={link.href} unstyled className={styles.link}>
+                    <SmartLink
+                      href={link.href}
+                      unstyled
+                      className={styles.link}
+                    >
                       {link.label}
                     </SmartLink>
                   </Row>
@@ -124,14 +146,21 @@ export const Footer = () => {
         <Text textVariant="body-default-s" onBackground="neutral-strong">
           <Text onBackground="neutral-weak">© {currentYear} /</Text>
           <Text
-            style={{ paddingRight: "var(--static-space-4)", paddingLeft: "var(--static-space-4)" }}
+            style={{
+              paddingRight: "var(--static-space-4)",
+              paddingLeft: "var(--static-space-4)",
+            }}
           >
             {person.name}
           </Text>
           <Text onBackground="neutral-weak">
             {/* Usage of this template requires attribution. Please don't remove the link to Once UI unless you have a Pro license. */}
-            / Build your portfolio with{" "}
-            <SmartLink href="https://once-ui.com/products/magic-portfolio">Once UI</SmartLink>
+            / Build with{" "}
+            <SmartLink href="https://once-ui.com/products/magic-portfolio">
+              Once UI
+            </SmartLink>
+            , <SmartLink href="https://gemini.google.com">Gemini</SmartLink>,{" "}
+            <SmartLink href="https://chatgpt.com">ChatGPT</SmartLink>
           </Text>
         </Text>
         {!columns && (

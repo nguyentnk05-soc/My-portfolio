@@ -1,0 +1,40 @@
+---
+title: "Cafe Management System: Secure Java EE Web App"
+publishedAt: "2026-07-15"
+summary: "An MVC-based Point-of-Sale and management web application built with Java Servlets, JSP, JDBC, and SQL Server—integrating SHA-256 hashing, protected views, and Windows Authentication."
+images:
+  - "/images/projects/project-01/cafe-management-app.jpg"
+team:
+  - name: "Trần Ngọc Khôi Nguyên"
+    role: "Developer"
+    avatar: "/images/avatar.jpg"
+    linkedIn: "https://www.linkedin.com/in/nguyentnk05/"
+related:
+  - "secure-java-ee-cafe-management"
+story:
+  - title: "The Problem"
+    text: "Small F&B web apps often neglect foundational security—exposing JSP views, storing plaintext passwords, or hardcoding DB credentials."
+    image: "/images/projects/project-01/cafe-management-app.jpg"
+  - title: "The Build"
+    text: "Engineered a full POS and management system using Java EE (MVC), 14 Servlets, SQL Server, SHA-256 hashing, and WEB-INF protection."
+    image: "/images/projects/project-01/cafe-management-app.jpg"
+  - title: "The Outcome"
+    text: "Delivered a reliable, secure web app running on Apache Tomcat v10.1 with zero hardcoded database secrets."
+    image: "/images/projects/project-01/cafe-management-app.jpg"
+---
+
+## Overview
+
+A complete **Point-of-Sale (POS) and Cafe Management System** developed on **Java EE (Servlet/JSP)**, **JDBC**, **SQL Server**, and **Apache Tomcat v10.1**, emphasizing clean **MVC architecture** and foundational application security[cite: 72].
+
+## Architecture (MVC)
+
+- **Model & DAO**: Java Beans (`User`, `Product`, `OrderInfo`, `OrderDetailInfo`) paired with SQL Server DAOs via `DBContext.java`[cite: 72].
+- **Controller**: 14 Servlets (`LoginServlet`, `OrderServlet`, `CheckoutServlet`, `ProductServlet`, etc.) managing authentication, cart logic, and transactional billing[cite: 72].
+- **View**: JSP pages rendering UI strictly behind the Controller layer[cite: 72].
+
+## Security Controls Applied
+
+- **SHA-256 Password Hashing**: `SecurityUtils.java` hashes all credentials before storing them in SQL Server[cite: 72].
+- **Protected `WEB-INF` Views**: All `.jsp` files reside inside `WEB-INF`, blocking direct URL browsing and enforcing Controller checks[cite: 72].
+- **Credential-Free DB Auth**: Uses `mssql-jdbc_auth-13.4.0.x64.dll` for **Windows Authentication**, eliminating hardcoded database passwords in code[cite: 72].

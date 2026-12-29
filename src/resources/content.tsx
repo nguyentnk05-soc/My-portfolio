@@ -71,13 +71,13 @@ const social: Social = [
   {
     name: "Instagram",
     icon: "instagram",
-    link: "https://www.instagram.com/once_ui/",
+    link: "https://www.instagram.com/_nguyen.tnk05/",
     essential: false,
   },
   {
     name: "Threads",
     icon: "threads",
-    link: "https://www.threads.com/@once_ui",
+    link: "https://www.threads.com/@_nguyen.tnk05",
     essential: true,
   },
   {
@@ -99,47 +99,48 @@ const footer: Footer = {
 
 const home: Home = {
   path: "/",
-  image: "/images/og/home.jpg",
+  image: "/images/og/home1.jpg",
   label: "Home",
   title: `${person.name}'s Portfolio`,
   description: `Portfolio website showcasing my work as a ${person.role}`,
-  headline: <>Building bridges between design and code</>,
+  headline: <>Exploring threats, building defenses</>,
   featured: {
     display: true,
     title: (
       <Row gap="12" vertical="center">
-        <strong className="ml-4">Once UI</strong>{" "}
+        <strong className="ml-4">My Work</strong>{" "}
         <Line background="brand-alpha-strong" vert height="20" />
         <Text marginRight="4" onBackground="brand-medium">
-          Featured work
+          Projects
         </Text>
       </Row>
     ),
-    href: "/work/building-once-ui-a-customizable-design-system",
+    href: "/work/level-2-network-security-lab",
   },
   subline: (
     <>
       I'm {person.firstName}, a {person.role.toLowerCase()} at{" "}
       <Text as="span" className="font-xl" weight="strong">
-        ONCE UI
+        QTSC CyberSec
       </Text>
-      , where I craft intuitive user experiences. After hours, I build my own
-      projects.
+      , passionate about cybersecurity. I'm exploring both Blue Team and Red
+      Team, developing hands-on skills, and building practical projects to
+      strengthen my knowledge in information security.
     </>
   ),
   availability: "Open to new projects",
   ticker: [
-    "Design systems",
-    "Interface design",
-    "Prototyping",
-    "Front-end engineering",
-    "Motion",
-    "Developer experience",
+    "Cybersecurity",
+    "Security Operations",
+    "Blue Team",
+    "Network Security",
+    "Threat Analysis",
+    "Penetration Testing",
   ],
   contact: {
-    title: "Have a project in mind?",
+    title: "Let's connect",
     description:
-      "I'm open to new collaborations. Say hi and tell me what you're building.",
+      "I'm always open to connecting with cybersecurity enthusiasts, sharing knowledge, and exploring new opportunities.",
     links: ["Email", "LinkedIn", "GitHub"],
   },
   // Headings of the gallery and featured posts sections
@@ -174,12 +175,14 @@ const about: About = {
     title: "Introduction",
     description: (
       <>
-        {person.firstName} is a{" "}
+        {person.firstName} is an{" "}
         {person.location.split("/")[1]?.replace("_", " ")}-based{" "}
-        {person.role.toLowerCase()} with a passion for transforming complex
-        challenges into simple, elegant design solutions. Their work spans
-        digital interfaces, interactive experiences, and the convergence of
-        design and technology.
+        {person.role.toLowerCase()} IT student at Van Hien University and a SOC
+        Intern at QTSC CyberSec. Passionate about cybersecurity, he is
+        continuously developing his knowledge in network security, security
+        monitoring, and threat analysis. He is also exploring both Blue Team and
+        Red Team to gain practical experience and build a strong foundation in
+        Information Security.
       </>
     ),
   },
@@ -188,17 +191,17 @@ const about: About = {
     title: "Work Experience",
     experiences: [
       {
-        company: "FLY",
-        timeframe: "2022 - Present",
-        role: "Senior Design Engineer",
+        company: "QTSC CyberSec",
+        timeframe: "10/2026 - 12/2026",
+        role: "SOC Intern",
         achievements: [
           <>
-            Redesigned the UI/UX for the FLY platform, resulting in a 20%
-            increase in user engagement and 30% faster load times.
+            Learning and practicing Security Operations Center fundamentals,
+            including network traffic analysis and security monitoring.
           </>,
           <>
-            Spearheaded the integration of AI tools into design workflows,
-            enabling designers to iterate 50% faster.
+            Developing practical knowledge of TCP/IP, HTTP Request/Response,
+            Wireshark, and security analysis tools.
           </>,
         ],
         images: [
@@ -211,22 +214,6 @@ const about: About = {
           },
         ],
       },
-      {
-        company: "Creativ3",
-        timeframe: "2018 - 2022",
-        role: "Lead Designer",
-        achievements: [
-          <>
-            Developed a design system that unified the brand across multiple
-            platforms, improving design consistency by 40%.
-          </>,
-          <>
-            Led a cross-functional team to launch a new product line,
-            contributing to a 15% increase in overall company revenue.
-          </>,
-        ],
-        images: [],
-      },
     ],
   },
   studies: {
@@ -234,12 +221,8 @@ const about: About = {
     title: "Studies",
     institutions: [
       {
-        name: "University of Jakarta",
-        description: <>Studied software engineering.</>,
-      },
-      {
-        name: "Build the Future",
-        description: <>Studied online marketing and personal branding.</>,
+        name: "Van Hien University",
+        description: <>Studied Information Security.</>,
       },
     ],
   },
@@ -248,14 +231,20 @@ const about: About = {
     title: "Technical skills",
     skills: [
       {
-        title: "Figma",
+        title: "Network Fundamentals",
         description: (
-          <>Able to prototype in Figma with Once UI with unnatural speed.</>
+          <>
+            Understanding networking fundamentals, TCP/IP, HTTP
+            Request/Response, and basic network communication.
+          </>
         ),
         tags: [
           {
-            name: "Figma",
-            icon: "figma",
+            name: "TCP/IP",
+          },
+          {
+            name: "HTTP",
+            icon: "globe",
           },
         ],
         // optional: leave the array empty if you don't want to display images
@@ -275,22 +264,48 @@ const about: About = {
         ],
       },
       {
-        title: "Next.js",
+        title: "Security Analysis",
         description: (
-          <>Building next gen apps with Next.js + Once UI + Supabase.</>
+          <>
+            Exploring network traffic analysis, web security testing, and
+            hands-on cybersecurity practices.
+          </>
         ),
         tags: [
           {
-            name: "JavaScript",
-            icon: "javascript",
+            name: "Wireshark",
           },
           {
-            name: "Next.js",
-            icon: "nextjs",
+            name: "Burp Suite",
+          },
+        ],
+        // optional: leave the array empty if you don't want to display images
+        images: [
+          {
+            src: "/images/projects/project-01/cover-04.jpg",
+            alt: "Project image",
+            width: 16,
+            height: 9,
+          },
+        ],
+      },
+      {
+        title: "Security Operations",
+        description: (
+          <>
+            Learning SOC workflows, security monitoring, threat detection, and
+            incident response fundamentals.
+          </>
+        ),
+        tags: [
+          {
+            name: "SOC",
           },
           {
-            name: "Supabase",
-            icon: "supabase",
+            name: "Blue Team",
+          },
+          {
+            name: "TryHackMe",
           },
         ],
         // optional: leave the array empty if you don't want to display images
@@ -310,8 +325,8 @@ const about: About = {
 const blog: Blog = {
   path: "/blog",
   label: "Blog",
-  title: "Writing about design and tech...",
-  description: `Read what ${person.name} has been up to recently`,
+  title: "Cybersecurity Notes & Insights",
+  description: `Exploring cybersecurity, network security, SOC operations, and hands-on learning by ${person.name}`,
   // Create new blog posts by adding a new .mdx file to app/blog/posts
   // All posts will be listed on the /blog route
   // Contents list above posts and projects on phones (features.mobileToc)
@@ -364,8 +379,8 @@ const blog: Blog = {
 const work: Work = {
   path: "/work",
   label: "Work",
-  title: `Projects – ${person.name}`,
-  description: `Design and dev projects by ${person.name}`,
+  title: `Cybersecurity Projects – ${person.name}`,
+  description: `Hands-on cybersecurity labs, security research, and technical projects by ${person.name}`,
   // Create new project pages by adding a new .mdx file to app/blog/posts
   // All projects will be listed on the /home and /work routes
   // Posts a project lists under `related`, and the card back on each post (features.relatedWriting)

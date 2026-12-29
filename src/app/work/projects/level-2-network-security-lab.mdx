@@ -1,0 +1,44 @@
+---
+title: "Level-2 Network Security Architecture: pfSense HA, Suricata IPS & Wazuh SIEM"
+publishedAt: "2026-12-20"
+summary: "Hands-on SOC internship lab at QTSC CyberSec implementing High-Availability firewalls, Active Directory segmentation, Suricata IPS, and centralized Wazuh SIEM monitoring aligned with Decree 331/2026 and TCVN 14423:2026."
+images:
+  - "/images/projects/project-01/level2-network-architecture.jpg"
+team:
+  - name: "Trần Ngọc Khôi Nguyên"
+    role: "SOC Intern"
+    avatar: "/images/avatar.jpg"
+    linkedIn: "https://www.linkedin.com/in/nguyentnk05/"
+related:
+  - "level-2-network-security-lab"
+story:
+  - title: "The Problem"
+    text: "Single-point-of-failure firewalls and flat networks expose internal servers and make centralized incident detection difficult."
+    image: "/images/projects/project-01/level2-network-architecture.jpg"
+  - title: "The Solution"
+    text: "Designed a segmented Level-2 security lab with pfSense HA (CARP/pfsync), AD DS/LDAP file permissions, Suricata IPS, and Wazuh SIEM."
+    image: "/images/projects/project-01/level2-network-architecture.jpg"
+  - title: "The Result"
+    text: "Achieved 1–3s firewall failover, strict PB1/PB2 data isolation, and real-time SIEM alerting on scans, file access, and failed logins."
+    image: "/images/projects/project-01/level2-network-architecture.jpg"
+---
+
+## Overview
+
+Built during my **SOC Internship at QTSC CyberSec**, this lab translates **Level-2 Information System Security** requirements (**Decree 331/2026/NĐ-CP** and **TCVN 14423:2026**) into a working defense-in-depth VMware topology[cite: 71].
+
+## Core Architecture
+
+- **pfSense-1 (MASTER) & pfSense-2 (BACKUP)**: High-Availability firewall cluster using **CARP**, **pfsync**, and **XMLRPC**[cite: 71].
+- **Segmented Department Zones**: `Windows-PB1` (`192.168.10.150`) and `Windows-PB2` (`192.168.20.100`)[cite: 71].
+- **WinServer-File (`192.168.30.10`)**: Windows Server 2022 hosting Active Directory (`phongban.local`), DNS, LDAP (`389`), SMB File Server, and **Wazuh Agent**[cite: 71].
+- **Wazuh-SIEM (`192.168.40.10`)**: Centralized log aggregation and alerting via TCP `1514` (agent) and UDP `514` (Suricata Syslog)[cite: 71].
+
+## Key Implementations & Testing
+
+- **HA Failover**: Disconnecting `pfSense-1 (MASTER)` automatically promoted `pfSense-2 (BACKUP)` to take over CARP VIPs within **1–3 seconds**[cite: 71].
+- **Least-Privilege Access Control**: Enforced combined Share and NTFS permissions on `C:\Shared` (`Data_PB1`, `Data_PB2`) via `Group_PB1` and `Group_PB2`[cite: 71].
+- **Custom SIEM Rules**:
+  - **Rule `100100`**: Audited SMB file access (account, source IP, target folder)[cite: 71].
+  - **Rule `100200`**: Correlated Suricata IPS scan alerts forwarded from pfSense[cite: 71].
+  - **Rule `60204` / `100300` (Level 10)**: Flagged repeated Windows failed logins (Event ID `4625`)[cite: 71].
