@@ -22,7 +22,7 @@ import { isRouteEnabled } from "@/utils/routes";
 
 export async function generateMetadata() {
   const metadata = Meta.generate({
-    title: "\u200B",
+    title: "nyugne",
     description: about.description,
     baseURL: baseURL,
     image: `/api/og/generate?title=${encodeURIComponent(about.title)}`,

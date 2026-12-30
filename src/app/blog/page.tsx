@@ -15,7 +15,7 @@ import { canonicalAlternates } from "@/utils/seo";
 
 export async function generateMetadata() {
   const metadata = Meta.generate({
-    title: "\u200B",
+    title: "nyugne",
     description: blog.description,
     baseURL: baseURL,
     image: `/api/og/generate?title=${encodeURIComponent(blog.title)}`,

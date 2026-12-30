@@ -14,9 +14,9 @@ import {
 import { Line, Row, Text } from "@once-ui-system/core";
 
 const person: Person = {
-  firstName: "NGUYÊN",
-  lastName: "TRẦN",
-  name: `TRẦN NGỌC KHÔI NGUYÊN`,
+  firstName: "NGUYEN",
+  lastName: "TRAN",
+  name: `Tran Ngoc Khoi Nguyen`,
   role: "SOC INTERN",
   avatar: "/images/avatar.jpg",
   email: "tranngockhoinguyen05@gmail.com",
@@ -119,13 +119,13 @@ const home: Home = {
   },
   subline: (
     <>
-      I'm {person.firstName}, a {person.role.toLowerCase()} at{" "}
+      I'm Nguyen, a {person.role.toLowerCase()} at{" "}
       <Text as="span" className="font-xl" weight="strong">
         QTSC CyberSec
       </Text>
-      , passionate about cybersecurity. I'm exploring both Blue Team and Red
-      Team, developing hands-on skills, and building practical projects to
-      strengthen my knowledge in information security.
+      , passionate about cybersecurity. I'm focusing on Blue Team defense,
+      developing hands-on skills, and building practical projects to strengthen
+      my knowledge in information security.
     </>
   ),
   availability: "Open to new projects",
@@ -135,7 +135,6 @@ const home: Home = {
     "Blue Team",
     "Network Security",
     "Threat Analysis",
-    "Penetration Testing",
   ],
   contact: {
     title: "Let's connect",
@@ -178,9 +177,9 @@ const about: About = {
         Nguyen is a Ho Chi Minh City-based IT student at Van Hien University and
         a SOC Intern at QTSC CyberSec. Passionate about cybersecurity, he is
         continuously developing his knowledge in network security, security
-        monitoring, and threat analysis. He is also exploring both Blue Team and
-        Red Team methodologies to gain practical experience and build a strong
-        foundation in Information Security.
+        monitoring, and threat analysis. He focuses on Blue Team methodologies
+        to gain practical defensive experience and build a strong foundation in
+        Information Security.
       </>
     ),
   },
@@ -239,13 +238,7 @@ const about: About = {
         // optional: leave the array empty if you don't want to display images
         images: [
           {
-            src: "/images/projects/project-01/cover-02.jpg",
-            alt: "Project image",
-            width: 16,
-            height: 9,
-          },
-          {
-            src: "/images/projects/project-01/cover-03.jpg",
+            src: "/images/projects/project-01/image-03.jpg",
             alt: "Project image",
             width: 16,
             height: 9,
@@ -300,7 +293,7 @@ const about: About = {
         // optional: leave the array empty if you don't want to display images
         images: [
           {
-            src: "/images/projects/project-01/cover-04.jpg",
+            src: "/images/projects/project-01/image-02.jpg",
             alt: "Project image",
             width: 16,
             height: 9,
@@ -392,7 +385,7 @@ const blog: Blog = {
 const work: Work = {
   path: "/work",
   label: "Work",
-  title: `Cybersecurity Projects – ${person.name}`,
+  title: `Projects`,
   description: `Hands-on cybersecurity labs, security research, and technical projects by ${person.name}`,
   // Create new project pages by adding a new .mdx file to app/blog/posts
   // All projects will be listed on the /home and /work routes

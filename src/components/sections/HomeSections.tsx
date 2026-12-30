@@ -1,10 +1,17 @@
+import { Column, IconButton, Row } from "@once-ui-system/core";
+import {
+  type AestheticName,
+  aesthetic,
+  aesthetics,
+  display,
+  homeSections,
+  social,
+} from "@/resources";
 import { Newsletter } from "@/components";
 import { Projects } from "@/components/work/Projects";
-import { type AestheticName, aesthetic, aesthetics, display, homeSections } from "@/resources";
 import type { HomeSection } from "@/types";
 import { galleryIsPublic } from "@/utils/gallerySeo";
 import { isRouteEnabled } from "@/utils/routes";
-import { Column } from "@once-ui-system/core";
 import { ContactStrip } from "./ContactStrip";
 import { GalleryMarquee } from "./GalleryMarquee";
 import { HeroCentered } from "./HeroCentered";
@@ -28,12 +35,89 @@ function Section({ section }: { section: HomeSection }) {
     case "ticker":
       return <Ticker />;
     case "work":
-      if (section.variant === "index") return <WorkIndex range={section.range} />;
-      if (section.variant === "bento") return <WorkBento range={section.range} />;
-      return <Projects range={section.range} />;
+    case "work":
+      if (section.range?.[0] && section.range[0] > 1) return null;
+      return (
+        <Column
+          fillWidth
+          maxWidth="m"
+          radius="l"
+          overflow="hidden"
+          border="neutral-alpha-medium"
+          className="profile-card-hover"
+          style={{ position: "relative" }}
+        >
+          <style>{`
+            .profile-card-hover {
+              transition: box-shadow 0.3s ease, border-color 0.3s ease;
+            }
+            .profile-card-hover:hover {
+              box-shadow: 0 0 40px rgba(56, 189, 248, 0.3);
+              border-color: rgba(56, 189, 248, 0.6);
+            }
+            .profile-social-row {
+              position: absolute;
+              bottom: 11%;
+              left: 24.5%;
+              transform: translateX(-50%);
+              display: flex;
+              align-items: center;
+              gap: 12px;
+            }
+            .profile-social-icon {
+              transition: transform 0.2s ease, color 0.2s ease;
+            }
+            .profile-social-icon:hover {
+              transform: translateY(-3px) scale(1.15);
+            }
+
+            /* Tối ưu riêng cho điện thoại */
+            @media (max-width: 768px) {
+              .profile-social-row {
+                position: static;
+                transform: none;
+                justify-content: center;
+                gap: 16px;
+                padding: 12px 0;
+                width: 100%;
+                background: rgba(10, 15, 28, 0.6);
+                border-top: 1px solid rgba(255, 255, 255, 0.08);
+              }
+            }
+          `}</style>
+
+          <img
+            src="/images/projects/project-01/in4.jpg"
+            alt="Trần Ngọc Khôi Nguyên Profile"
+            style={{
+              width: "100%",
+              display: "block",
+            }}
+          />
+
+          <Row className="profile-social-row">
+            {social.map(
+              (item) =>
+                item.link && (
+                  <IconButton
+                    key={item.name}
+                    href={item.link}
+                    icon={item.icon}
+                    tooltip={item.name}
+                    size="m"
+                    variant="ghost"
+                    className="profile-social-icon"
+                  />
+                ),
+            )}
+          </Row>
+        </Column>
+      );
     case "posts":
-      if (section.variant === "list") return <PostsList range={section.range} />;
-      if (section.variant === "featured") return <PostsFeatured range={section.range} />;
+      if (section.variant === "list")
+        return <PostsList range={section.range} />;
+      if (section.variant === "featured")
+        return <PostsFeatured range={section.range} />;
       return <PostsGrid range={section.range} />;
     case "gallery":
       return <GalleryMarquee count={section.count} />;
@@ -55,7 +139,8 @@ function linksToEnabledRoute(section: HomeSection) {
 }
 
 function sectionsFor(name: AestheticName): HomeSection[] {
-  const sections = homeSections.length > 0 ? homeSections : aesthetics[name].home;
+  const sections =
+    homeSections.length > 0 ? homeSections : aesthetics[name].home;
   return sections.filter(linksToEnabledRoute);
 }
 
@@ -65,7 +150,11 @@ function sectionsFor(name: AestheticName): HomeSection[] {
  * AestheticStyles hides the rest. Without it, only the chosen aesthetic renders.
  */
 function mergeSections(): { section: HomeSection; shownIn: AestheticName[] }[] {
-  const merged: { key: string; section: HomeSection; shownIn: AestheticName[] }[] = [];
+  const merged: {
+    key: string;
+    section: HomeSection;
+    shownIn: AestheticName[];
+  }[] = [];
   for (const name of Object.keys(aesthetics) as AestheticName[]) {
     let cursor = -1;
     for (const section of sectionsFor(name)) {
@@ -91,7 +180,11 @@ export function HomeSections() {
   }
 
   return mergeSections().map(({ section, shownIn }) => (
-    <Column key={JSON.stringify(section)} fillWidth data-aesthetic-only={shownIn.join(" ")}>
+    <Column
+      key={JSON.stringify(section)}
+      fillWidth
+      data-aesthetic-only={shownIn.join(" ")}
+    >
       <Section section={section} />
     </Column>
   ));
